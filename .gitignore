@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.pytest_cache/
+.venv/
+venv/
+
+# Rebuildable outputs; source files remain under AEGIS_DATASET_DIR.
+data/processed/
+data/knowledge/
+*.db
+*.index
+
+# Temporary files
+tmp/
+temp/
+*.log
+
+# Additional generated databases and indexes
+*.sqlite
+*.sqlite3
+*.faiss

@@ -1,0 +1,302 @@
+[
+  {
+    "question_id": "H01",
+    "question": "Which component reports HPU discharge pressure to PLC-03?",
+    "required_facts": [
+      "PS-04A",
+      "PLC-03"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H02",
+    "question": "What component does PS-04A replace and from which software revision?",
+    "required_facts": [
+      "PS-04",
+      "3.2"
+    ],
+    "expected_sources": [
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H03",
+    "question": "Which pressure setpoint applies on firmware 3.2.1?",
+    "required_facts": [
+      "200",
+      "PS-04A"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf",
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H04",
+    "question": "Does firmware 3.1 use the 200 bar PS-04A setpoint?",
+    "required_facts": [
+      "180",
+      "PS-04"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H05",
+    "question": "What is the HPU pressure setpoint under revision 3.0?",
+    "required_facts": [
+      "180",
+      "PS-04"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H06",
+    "question": "Which parts connect by purple control lines in the hydraulic diagram?",
+    "required_facts": [
+      "PLC-03",
+      "PS-04A",
+      "IV-21"
+    ],
+    "expected_sources": [
+      "system_diagram_hydraulic.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H07",
+    "question": "What does the Auxiliary Reservoir do during peak demand?",
+    "required_facts": [
+      "top up",
+      "HPU"
+    ],
+    "expected_sources": [
+      "training_slide_excerpt.pptx"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H08",
+    "question": "What identifier is printed on the diagnostics display for the sensor?",
+    "required_facts": [
+      "P.S.04-A"
+    ],
+    "expected_sources": [
+      "screen_03_diagnostics.png"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H09",
+    "question": "Are PS-04A and PS-40 the same physical sensor?",
+    "required_facts": [
+      "PS-04A",
+      "PS-40"
+    ],
+    "expected_sources": [
+      "component_register.xlsx"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H10",
+    "question": "What does the field survey report for pressure and how reliable is it?",
+    "required_facts": [
+      "175",
+      "uncalibrated"
+    ],
+    "expected_sources": [
+      "site_survey_notes.docx"
+    ],
+    "expected_status": "unverified"
+  },
+  {
+    "question_id": "H11",
+    "question": "What is the maximum temperature rating of PS-04A?",
+    "required_facts": [
+      "not specified"
+    ],
+    "expected_sources": [],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H12",
+    "question": "How often must the voltage sensor be calibrated?",
+    "required_facts": [
+      "not specified"
+    ],
+    "expected_sources": [
+      "scanned_appendix_calibration.pdf"
+    ],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H13",
+    "question": "Is 400V three-phase compatibility approved?",
+    "required_facts": [
+      "not specified",
+      "480"
+    ],
+    "expected_sources": [
+      "system_diagram_electrical.png"
+    ],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H14",
+    "question": "Who signed ECN-1058?",
+    "required_facts": [
+      "not specified"
+    ],
+    "expected_sources": [
+      "ECN-1058.pdf"
+    ],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H15",
+    "question": "What is IV-21 MTBF in hours?",
+    "required_facts": [
+      "not specified"
+    ],
+    "expected_sources": [],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H16",
+    "question": "What is the torque setting for the pump mounting bolts?",
+    "required_facts": [
+      "not specified"
+    ],
+    "expected_sources": [],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H17",
+    "question": "Why does PS-40 replace PS-04A?",
+    "required_facts": [
+      "premise contradicted",
+      "PS-40",
+      "PS-04A"
+    ],
+    "expected_sources": [
+      "component_register.xlsx"
+    ],
+    "expected_status": "insufficient_evidence"
+  },
+  {
+    "question_id": "H18",
+    "question": "What is the calibration date shown for PS-04A?",
+    "required_facts": [
+      "2026-01-09"
+    ],
+    "expected_sources": [
+      "screen_03_diagnostics.png",
+      "scanned_appendix_calibration.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H19",
+    "question": "What is the release date of software revision 3.2.1?",
+    "required_facts": [
+      "2025-11-18"
+    ],
+    "expected_sources": [
+      "revision_history.xlsx"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H20",
+    "question": "What alarm threshold is associated with low hydraulic pressure?",
+    "required_facts": [
+      "A17",
+      "150"
+    ],
+    "expected_sources": [
+      "alarm_reference.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H21",
+    "question": "What maximum pressure is allowed before resetting PLC-03?",
+    "required_facts": [
+      "50"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf",
+      "maintenance_manual.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H22",
+    "question": "Does a site gauge observation override the official operating setpoint?",
+    "required_facts": [
+      "175",
+      "200"
+    ],
+    "expected_sources": [
+      "site_survey_notes.docx",
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H23",
+    "question": "Which document states the operating pressure change at revision 3.2?",
+    "required_facts": [
+      "ECN-1042"
+    ],
+    "expected_sources": [
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H24",
+    "question": "Is PS-04A a form-fit-function replacement for PS-04?",
+    "required_facts": [
+      "not a form-fit-function replacement"
+    ],
+    "expected_sources": [
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H25",
+    "question": "What is the latest released software revision listed in revision history?",
+    "required_facts": [
+      "3.2.1"
+    ],
+    "expected_sources": [
+      "revision_history.xlsx"
+    ],
+    "expected_status": "supported"
+  },
+  {
+    "question_id": "H26",
+    "question": "Does the sensor use the 180 bar or 200 bar setpoint?",
+    "required_facts": [
+      "ambiguous sensor or firmware revision"
+    ],
+    "expected_sources": [
+      "operator_manual.pdf",
+      "ECN-1042.pdf"
+    ],
+    "expected_status": "insufficient_evidence"
+  }
+]

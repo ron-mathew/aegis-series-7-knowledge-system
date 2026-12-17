@@ -1,0 +1,3652 @@
+{
+  "summary": {
+    "total_questions": 23,
+    "answer_accuracy": 1.0,
+    "evidence_precision": 0.8333,
+    "evidence_recall": 0.9722,
+    "citation_coverage": 1.0,
+    "abstention_accuracy": 1.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 1.0,
+    "mean_required_fact_precision": 0.7935,
+    "mean_required_fact_recall": 0.7935,
+    "mean_claim_support_proxy": 1.0,
+    "unsupported_claim_rate_proxy": 0.0,
+    "mean_entity_precision_proxy": 0.558,
+    "mean_entity_recall_proxy": 1.0,
+    "revision_applicability_accuracy_proxy": 1.0,
+    "entity_resolution_accuracy": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "unsupported_answer_rate_on_unanswerable": 0.0,
+    "extraction_coverage": 1.0,
+    "outcome_breakdown": {
+      "correct": 18,
+      "correct_abstention": 5,
+      "partially_correct": 0,
+      "incorrect": 0,
+      "incorrect_hallucination": 0,
+      "missing_citations": 0
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "Q01",
+      "question": "What must be true before starting the Hydraulic Power Unit?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "fluid level",
+        "IV-21",
+        "OPEN",
+        "emergency stop",
+        "RESET",
+        "access panel"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "operator_manual.pdf"
+      ],
+      "expected_sources": [
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "HPU \u2014 startup prerequisites: 1) Hydraulic fluid level within normal band on sight glass; 2) Isolation valve IV-21 is OPEN; 3) Emergency stop circuit is RESET; 4) Maintenance access panel installed (do not start with panel removed). [operator_manual.pdf].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 4.3",
+          "raw_text": "Before starting, verify: Hydraulic fluid level is within the normal band on the sight glass; Isolation valve IV-21 is OPEN; The emergency stop circuit is RESET. WARNING: Do not start the Hydraulic Power Unit with the maintenance access panel removed.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "startup_prerequisites",
+          "value": "1) Hydraulic fluid level within normal band on sight glass; 2) Isolation valve IV-21 is OPEN; 3) Emergency stop circuit is RESET; 4) Maintenance access panel installed (do not start with panel removed).",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 4.3",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "HPU \u2014 startup prerequisites: 1) Hydraulic fluid level within normal band on sight glass; 2) Isolation valve IV-21 is OPEN; 3) Emergency stop circuit is RESET; 4) Maintenance access panel installed (do not start with panel removed). [operator_manual.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "operator_manual.pdf",
+          "source_location": "Page 1, Section 4.3",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "HPU"
+        ],
+        "requested_predicates": [
+          "startup_prerequisites"
+        ],
+        "constraints": [],
+        "temporal_scope": "before starting the hydraulic power unit",
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q02",
+      "question": "What is the current normal operating pressure for the HPU, and under what conditions does that apply?",
+      "expected_status": "conflicting_evidence",
+      "predicted_status": "conflicting_evidence",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.5,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "200 bar",
+        "3.2",
+        "PS-04A"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "configuration_export.json",
+        "legacy_manual_v1.html",
+        "operator_manual.pdf"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2. HPU \u2014 normal operating pressure: 180 bar [legacy_manual_v1.html]. Applies to software revision 3.0 - 3.1. Sensor: PS-04. PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1",
+          "raw_text": "Engineering Change Notice\nECN-1042\nECN-1042  |  Page 1\nEngineering Change Notice\nECN-1042\nECN Number:\nECN-1042\nTitle:\nPressure Sensor Replacement (PS-04 \u2192 PS-04A) and Operating Pressure Update\nEffective:\nSoftware Revision 3.2\nAffected Assembly:\nHydraulic Power Unit (HPU)\nStatus:\nReleased\n1. Description of Change",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_56d7fd262f0e",
+          "filename": "legacy_manual_v1.html",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 1",
+          "trust_level": "superseded_spec",
+          "source_location": "Section 5 (Legacy Rev 1)",
+          "raw_text": "Normal HPU discharge pressure is 180 bar, as measured by pressure sensor PS-04. (Document AEG-OM-700, Revision 1, superseded; applies to software revisions 3.0 and 3.1 only.)",
+          "applicable_revision": "3.0 - 3.1",
+          "extraction_method": "beautifulsoup4"
+        },
+        {
+          "document_id": "doc_08c1364535c5",
+          "filename": "configuration_export.json",
+          "document_number": null,
+          "revision": "3.2.1",
+          "trust_level": "config_export",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "raw_text": "sensors.sensor_ps04a_threshold_bar = 200 (corresponds to normal HPU discharge pressure setpoint for SW >= 3.2)",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "json_stdlib"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar (improves press cycle time on Series-7 units manufactured after 2024).",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "raw_text": "On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor.",
+          "applicable_revision": "< 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "the higher setpoint improves press cycle time on Series-7 units manufactured after 2024. PS-04 remains installed and supported on units running software revisions prior to 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions prior to 3.2, normal\ndischarge pressure was 180 bar, measured by the original PS-04 sensor. Do not compare live readings against",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5 (Historical)",
+          "revision_scope": "< 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "legacy_manual_v1.html",
+          "location": "Section 5 (Legacy Rev 1)",
+          "revision_scope": "3.0 - 3.1",
+          "trust": "superseded_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "175",
+          "source": "site_survey_notes.docx",
+          "location": "Paragraph 4 (Unreviewed Field Notes)",
+          "revision_scope": null,
+          "trust": "low_trust_observation"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.636,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "HPU \u2014 normal operating pressure: 180 bar [legacy_manual_v1.html]. Applies to software revision 3.0 - 3.1. Sensor: PS-04.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "legacy_manual_v1.html",
+          "source_location": "Section 5 (Legacy Rev 1)",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.5,
+          "evidence_filename": "configuration_export.json",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "HPU"
+        ],
+        "requested_predicates": [
+          "normal_operating_pressure"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "Low-trust field observations are retained as context and do not establish an authoritative specification."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.907,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.75,
+        "overall_confidence": 0.68,
+        "notes": [
+          "Sources contain conflicting or revision-dependent values; both are reported."
+        ]
+      }
+    },
+    {
+      "question_id": "Q03",
+      "question": "What does alarm A17 indicate, and what are its possible causes?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "Hydraulic Pressure Low",
+        "150 bar",
+        "IV-21",
+        "Low hydraulic fluid",
+        "signal invalid"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "alarm_reference.pdf"
+      ],
+      "expected_sources": [
+        "alarm_reference.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "A17 \u2014 possible causes: 1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid [alarm_reference.pdf]. A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_e8c08971fd38",
+          "filename": "alarm_reference.pdf",
+          "document_number": "AEG-AL-700",
+          "revision": "Rev 5",
+          "trust_level": "official_reference",
+          "source_location": "Page 1 Table Row 2",
+          "raw_text": "A17 Possible Causes: 1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "A17",
+          "predicate": "alarm_condition",
+          "value": "Hydraulic pressure below 150 bar",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 2",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A17",
+          "predicate": "possible_causes",
+          "value": "1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 2",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A18",
+          "predicate": "alarm_condition",
+          "value": "Hydraulic pressure above 220 bar",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A18",
+          "predicate": "possible_causes",
+          "value": "1. Relief valve fault 2. Setpoint misconfiguration",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A19",
+          "predicate": "alarm_condition",
+          "value": "Pressure sensor signal invalid",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A19",
+          "predicate": "possible_causes",
+          "value": "1. Sensor wiring fault 2. Sensor drift beyond tolerance (see ECN-1042)",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "A17 \u2014 possible causes: 1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid [alarm_reference.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "alarm_reference.pdf",
+          "source_location": "Page 1 Table Row 2",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "alarm_reference.pdf",
+          "source_location": "Page 1 Table Row 2",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "A17"
+        ],
+        "requested_predicates": [
+          "alarm_condition",
+          "possible_causes",
+          "configuration_detail"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q04",
+      "question": "Is PS-04 the same component as PS-04A?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.5,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "No",
+        "PS-04A",
+        "replaces",
+        "3.2",
+        "not a form-fit-function"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "component_register.xlsx"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf",
+        "component_register.xlsx"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "No: PS-04 and PS-04A are distinct entities; the records show a supersedes relationship. [component_register.xlsx] Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU discharge line. PS-04A is not a form-fit-function replacement; controller firmware must be >= 3.2. [ECN-1042.pdf]",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_f547aec8d32e",
+          "filename": "component_register.xlsx",
+          "document_number": "AEG-CR-700",
+          "revision": "Current",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Components' Row 4",
+          "raw_text": "PS-04 Status: Superseded. Superseded by PS-04A effective software rev 3.2. See ECN-1042.",
+          "applicable_revision": null,
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU discharge line. PS-04A is not a form-fit-function replacement; controller firmware must be >= 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04",
+          "predicate": "lifecycle_status",
+          "value": "Superseded",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04",
+          "predicate": "location",
+          "value": "HPU discharge line",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "location",
+          "value": "HPU discharge line",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "replaces_component",
+          "value": "PS-04",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "No: PS-04 and PS-04A are distinct entities; the records show a supersedes relationship. [component_register.xlsx]",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "component_register.xlsx",
+          "source_location": "Sheet 'Components' Row 4",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU discharge line. PS-04A is not a form-fit-function replacement; controller firmware must be >= 3.2. [ECN-1042.pdf]",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1, Section 1",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [
+        {
+          "source": "PS-04A",
+          "type": "CONNECTED_TO",
+          "target": "HPU",
+          "source_file": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1"
+        },
+        {
+          "source": "PS-04A",
+          "type": "SUPERSEDES",
+          "target": "PS-04",
+          "source_file": "ECN-1042.pdf",
+          "source_location": "ECN-1042 Sec 1"
+        },
+        {
+          "source": "PS-04A",
+          "type": "REQUIRES_FIRMWARE",
+          "target": "PLC-03",
+          "source_file": "ECN-1042.pdf",
+          "source_location": "ECN-1042 Sec 1"
+        },
+        {
+          "source": "PS-04A",
+          "type": "TRIGGERS",
+          "target": "A17",
+          "source_file": "alarm_reference.pdf",
+          "source_location": "AEG-AL-700 Rev 5"
+        },
+        {
+          "source": "LOOP-24V",
+          "type": "CONNECTED_TO",
+          "target": "PS-04A",
+          "source_file": "system_diagram_electrical.png",
+          "source_location": "AEG-DWG-E02"
+        },
+        {
+          "source": "PLC-03",
+          "type": "CONTROLS",
+          "target": "PS-04A",
+          "source_file": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1"
+        },
+        {
+          "source": "J-14",
+          "type": "CONNECTED_TO",
+          "target": "PS-04A",
+          "source_file": "wiring_diagram.pdf",
+          "source_location": "Diagram vector topology"
+        },
+        {
+          "source": "PS-04",
+          "type": "TRIGGERS",
+          "target": "A19",
+          "source_file": "ECN-1042.pdf",
+          "source_location": "ECN-1042 Sec 2"
+        },
+        {
+          "source": "PS-04",
+          "type": "TRIGGERS",
+          "target": "A17",
+          "source_file": "alarm_reference.pdf",
+          "source_location": "AEG-AL-700 Rev 5"
+        }
+      ],
+      "query_representation": {
+        "entities": [
+          "PS-04",
+          "PS-04A"
+        ],
+        "requested_predicates": [
+          "replaces_component",
+          "lifecycle_status",
+          "location",
+          "replaces_component"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "comparison",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.965,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q05",
+      "question": "Which document introduced the change from PS-04 to PS-04A?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "ECN-1042"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "PS-04A \u2014 replaces component: PS-04 [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU discharge line. PS-04A is not a form-fit-function replacement; controller firmware must be >= 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04A",
+          "predicate": "replaces_component",
+          "value": "PS-04",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "PS-04A \u2014 replaces component: PS-04 [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1, Section 1",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "PS-04",
+          "PS-04A"
+        ],
+        "requested_predicates": [
+          "replaces_component"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.965,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q06",
+      "question": "Which components connect directly to the HCS controller, according to the hydraulic schematic?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.6667,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "PS-04A",
+        "IV-21",
+        "HPU"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "system_diagram_hydraulic.pdf"
+      ],
+      "expected_sources": [
+        "system_diagram_hydraulic.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "PLC-03 connected to HPU [system_diagram_hydraulic.pdf]. PLC-03 controls PS-04A [system_diagram_hydraulic.pdf]. PLC-03 controls IV-21 [system_diagram_hydraulic.pdf]. Aegis Series-7 HCS \u2014 Hydraulic Schematic (AEG-DWG-H01) \u2014 purple lines: control/signal connections to PLC-03",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_966b176102c2",
+          "filename": "system_diagram_hydraulic.pdf",
+          "document_number": "AEG-DWG-H01",
+          "revision": "Current",
+          "trust_level": "official_diagram",
+          "source_location": "AEG-DWG-H01 Page 1",
+          "raw_text": "Purple control/signal line: PLC-03 <-> PS-04A",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber_vector_diagram"
+        },
+        {
+          "document_id": "doc_966b176102c2",
+          "filename": "system_diagram_hydraulic.pdf",
+          "document_number": "AEG-DWG-H01",
+          "revision": "Current",
+          "trust_level": "official_diagram",
+          "source_location": "Page 1",
+          "raw_text": "Aegis Series-7 HCS \u2014 Hydraulic Schematic (AEG-DWG-H01)\nComponent connectivity is shown graphically. Refer to Component Register AEG-CR-700 for identifiers.\nPLC-03\n(HCS Controller)\nHydraulic Power Unit\n(HPU)\nPS-04A\nIV-21\nMain Reservoir\nPress Circuit\nAuxiliary\nReservoir\n\u2014 purple lines: control/signal connections to PLC-03\n\u2014 grey lines: hydraulic fluid path\n\u2014 tan line: reservoir interconnect",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber_vector_diagram"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PLC-03",
+          "predicate": "controller_reset_prohibition",
+          "value": "Do NOT reset PLC-03 while hydraulic pressure > 50 bar (re-initializes valve driver outputs, causing momentary uncommanded actuation of IV-21). Reset only permitted when active pressure sensor reads < 50 bar.",
+          "source": "maintenance_manual.pdf",
+          "location": "Page 1, Section 3",
+          "revision_scope": null,
+          "trust": "official_spec"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "controller_reset_prohibition",
+          "value": "Do not reset PLC-03 while hydraulic pressure is above 50 bar; bleed pressure below 50 bar first (Section 8) to avoid uncommanded valve transition.",
+          "source": "operator_manual.pdf",
+          "location": "Page 2, Section 7",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 7",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "location",
+          "value": "Control Cabinet 1",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 7",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "max_pressure_for_reset_bar",
+          "value": "50",
+          "source": "configuration_export.json",
+          "location": "controller_reset.max_pressure_bar_allowed_for_reset",
+          "revision_scope": "3.2.1",
+          "trust": "config_export"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.0_summary",
+          "value": "2023-06-02: Initial Series-7 release.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 2",
+          "revision_scope": "3.0",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.1_summary",
+          "value": "2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 3",
+          "revision_scope": "3.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2.1_summary",
+          "value": "2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 5",
+          "revision_scope": "3.2.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2_summary",
+          "value": "2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 4",
+          "revision_scope": "3.2",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.3_summary",
+          "value": "2026-04-07 (planned): Scheduled: extended diagnostics logging. No sensor or setpoint changes currently planned.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 6",
+          "revision_scope": "3.3",
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "PLC-03 connected to HPU [system_diagram_hydraulic.pdf].",
+          "supported": true,
+          "support_ratio": 0.975,
+          "evidence_filename": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 controls PS-04A [system_diagram_hydraulic.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 controls IV-21 [system_diagram_hydraulic.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "Aegis Series-7 HCS \u2014 Hydraulic Schematic (AEG-DWG-H01) \u2014 purple lines: control/signal connections to PLC-03",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "system_diagram_hydraulic.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [
+        {
+          "source": "PLC-03",
+          "type": "CONTROLS",
+          "target": "PS-04A",
+          "source_file": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1"
+        },
+        {
+          "source": "PLC-03",
+          "type": "CONTROLS",
+          "target": "IV-21",
+          "source_file": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1"
+        },
+        {
+          "source": "PLC-03",
+          "type": "CONNECTED_TO",
+          "target": "HPU",
+          "source_file": "system_diagram_hydraulic.pdf",
+          "source_location": "AEG-DWG-H01 Page 1"
+        }
+      ],
+      "query_representation": {
+        "entities": [
+          "PLC-03"
+        ],
+        "requested_predicates": [
+          "connections"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q07",
+      "question": "What action is required if alarm A17 persists for more than 10 seconds?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "Shutdown Procedure 4.7",
+        "IV-21",
+        "POWER",
+        "OFF"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "alarm_reference.pdf",
+        "maintenance_manual.pdf"
+      ],
+      "expected_sources": [
+        "alarm_reference.pdf",
+        "maintenance_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "A17 \u2014 persistence action: If Alarm A17 persists for more than 10 seconds, execute Shutdown Procedure 4.7 (close IV-21, confirm pressure decay, set POWER selector to OFF, tag out per site LOTO, then Section 6 Troubleshooting). Do not clear by silencing alarm alone. [maintenance_manual.pdf]. A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_b0cf88c88a71",
+          "filename": "maintenance_manual.pdf",
+          "document_number": "AEG-MM-700",
+          "revision": "Rev 3",
+          "trust_level": "official_spec",
+          "source_location": "Page 1",
+          "raw_text": "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was triggered by a transient\npressure dip during valve transition. If alarm A17 persists for more than 10 seconds, execute Shutdown\nProcedure 4.7 before investigating further. Do not attempt to clear a persistent A17 by silencing the alarm\nalone.\nShutdown Procedure 4.7: close IV-21, confirm pressure decay, set POWER selector to OFF, tag out per site\nlockout/tagout procedure, then proceed to Section 6 (Troubleshooting).\n6. Troubleshooting: Low Discharge Pressure",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_e8c08971fd38",
+          "filename": "alarm_reference.pdf",
+          "document_number": "AEG-AL-700",
+          "revision": "Rev 5",
+          "trust_level": "official_reference",
+          "source_location": "Page 1 Table Row 2",
+          "raw_text": "A17: Condition=Hydraulic pressure below 150 bar; Panel=RED; Causes=1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid; Action=See Section 4 of the Maintenance Manual. If persistent > 10 s, run Shutdown Proc. 4.7*",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "A17",
+          "predicate": "alarm_condition",
+          "value": "Hydraulic pressure below 150 bar",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 2",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A17",
+          "predicate": "persistence_action",
+          "value": "If Alarm A17 persists for more than 10 seconds, execute Shutdown Procedure 4.7 (close IV-21, confirm pressure decay, set POWER selector to OFF, tag out per site LOTO, then Section 6 Troubleshooting). Do not clear by silencing alarm alone.",
+          "source": "maintenance_manual.pdf",
+          "location": "Page 1, Section 4",
+          "revision_scope": null,
+          "trust": "official_spec"
+        },
+        {
+          "subject": "A18",
+          "predicate": "alarm_condition",
+          "value": "Hydraulic pressure above 220 bar",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "A19",
+          "predicate": "alarm_condition",
+          "value": "Pressure sensor signal invalid",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "A17 \u2014 persistence action: If Alarm A17 persists for more than 10 seconds, execute Shutdown Procedure 4.7 (close IV-21, confirm pressure decay, set POWER selector to OFF, tag out per site LOTO, then Section 6 Troubleshooting). Do not clear by silencing alarm alone. [maintenance_manual.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "maintenance_manual.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "alarm_reference.pdf",
+          "source_location": "Page 1 Table Row 2",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "A17"
+        ],
+        "requested_predicates": [
+          "persistence_action",
+          "alarm_condition"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q08",
+      "question": "Under what circumstances must the controller not be reset?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "50 bar",
+        "PLC-03",
+        "IV-21"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "maintenance_manual.pdf",
+        "operator_manual.pdf"
+      ],
+      "expected_sources": [
+        "maintenance_manual.pdf",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "PLC-03 \u2014 controller reset prohibition: Do not reset PLC-03 while hydraulic pressure is above 50 bar; bleed pressure below 50 bar first (Section 8) to avoid uncommanded valve transition. [operator_manual.pdf]. PLC-03 \u2014 controller reset prohibition: Do NOT reset PLC-03 while hydraulic pressure > 50 bar (re-initializes valve driver outputs, causing momentary uncommanded actuation of IV-21). Reset only permitted when active pressure sensor reads < 50 bar. [maintenance_manual.pdf].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 2",
+          "raw_text": "Do not reset the PLC-03 controller while hydraulic pressure is above 50 bar. Resetting the controller under\npressure can cause an uncommanded valve transition. Bleed pressure below 50 bar first, using the manual\nbleed procedure in Section 8, before performing a controller reset.",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_b0cf88c88a71",
+          "filename": "maintenance_manual.pdf",
+          "document_number": "AEG-MM-700",
+          "revision": "Rev 3",
+          "trust_level": "official_spec",
+          "source_location": "Page 1",
+          "raw_text": "Do NOT reset the PLC-03 controller while hydraulic pressure is above 50 bar. The controller reset routine\nre-initializes valve driver outputs; if the circuit is still pressurized, this can produce a momentary uncommanded\nactuation of Isolation Valve IV-21.\nController reset is only permitted when pressure, as reported by the active pressure sensor (PS-04 on revisions\nprior to 3.2, PS-04A on revision 3.2 and later), reads below 50 bar.\n4. Alarm A17 Response",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PLC-03",
+          "predicate": "controller_reset_prohibition",
+          "value": "Do NOT reset PLC-03 while hydraulic pressure > 50 bar (re-initializes valve driver outputs, causing momentary uncommanded actuation of IV-21). Reset only permitted when active pressure sensor reads < 50 bar.",
+          "source": "maintenance_manual.pdf",
+          "location": "Page 1, Section 3",
+          "revision_scope": null,
+          "trust": "official_spec"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "controller_reset_prohibition",
+          "value": "Do not reset PLC-03 while hydraulic pressure is above 50 bar; bleed pressure below 50 bar first (Section 8) to avoid uncommanded valve transition.",
+          "source": "operator_manual.pdf",
+          "location": "Page 2, Section 7",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "PLC-03 \u2014 controller reset prohibition: Do not reset PLC-03 while hydraulic pressure is above 50 bar; bleed pressure below 50 bar first (Section 8) to avoid uncommanded valve transition. [operator_manual.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "operator_manual.pdf",
+          "source_location": "Page 2",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 controller reset prohibition: Do NOT reset PLC-03 while hydraulic pressure > 50 bar (re-initializes valve driver outputs, causing momentary uncommanded actuation of IV-21). Reset only permitted when active pressure sensor reads < 50 bar. [maintenance_manual.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "maintenance_manual.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "PLC-03"
+        ],
+        "requested_predicates": [
+          "controller_reset_prohibition"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q09",
+      "question": "What was the operating pressure threshold before software revision 3.2, and what changed it?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.6667,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.6667,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": true,
+      "revision_applicability_correct_proxy": true,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "180 bar",
+        "ECN-1042",
+        "200 bar"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf",
+        "revision_history.xlsx"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04. PLC-03 \u2014 software revision 3.1 summary: 2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints. [revision_history.xlsx]. Applies to software revision 3.1. PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2. PLC-03 \u2014 software revision 3.2.1 summary: 2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058. [revision_history.xlsx]. Applies to software revision 3.2.1.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions prior to 3.2, normal\ndischarge pressure was 180 bar, measured by the original PS-04 sensor. Do not compare live readings against",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Revision History",
+          "raw_text": "Software Revision | Release Date | Summary of Changes | Related Documents\n3.0 | 2023-06-02 | Initial Series-7 release. | AEG-OM-700 Rev 1, AEG-MM-700 Rev 1\n3.1 | 2024-02-14 | Minor HMI diagnostics screen updates. No change to sensors or setpoints. | AEG-OM-700 Rev 2\n3.2 | 2025-09-30 | Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. | ECN-1042, AEG-OM-700 Rev 3, AEG-MM-700 Rev 2, AEG-CR-700 Rev 2\n3.2.1 | 2025-11-18 | Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058. | ECN-1058, AEG-AL-700 Rev 5\n3.3 | 2026-04-07 (planned) | Scheduled: extended diagnostics logging. No sensor or setpoint changes currently planned. | Not yet published",
+          "applicable_revision": null,
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "raw_text": "Software Revision 3.2 (2025-09-30): Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [Related: ECN-1042, AEG-OM-700 Rev 3, AEG-MM-700 Rev 2, AEG-CR-700 Rev 2]",
+          "applicable_revision": "3.2",
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Revision History' Row 5",
+          "raw_text": "Software Revision 3.2.1 (2025-11-18): Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058. [Related: ECN-1058, AEG-AL-700 Rev 5]",
+          "applicable_revision": "3.2.1",
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "raw_text": "On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor.",
+          "applicable_revision": "< 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "the higher setpoint improves press cycle time on Series-7 units manufactured after 2024. PS-04 remains installed and supported on units running software revisions prior to 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar (improves press cycle time on Series-7 units manufactured after 2024).",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1",
+          "raw_text": "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU\ndischarge line. PS-04A uses an updated signal conditioning circuit and is not a form-fit-function replacement for\nPS-04; controller firmware must be at revision 3.2 or later to read PS-04A correctly.",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5 (Historical)",
+          "revision_scope": "< 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "legacy_manual_v1.html",
+          "location": "Section 5 (Legacy Rev 1)",
+          "revision_scope": "3.0 - 3.1",
+          "trust": "superseded_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "175",
+          "source": "site_survey_notes.docx",
+          "location": "Paragraph 4 (Unreviewed Field Notes)",
+          "revision_scope": null,
+          "trust": "low_trust_observation"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.0_summary",
+          "value": "2023-06-02: Initial Series-7 release.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 2",
+          "revision_scope": "3.0",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.1_summary",
+          "value": "2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 3",
+          "revision_scope": "3.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2.1_summary",
+          "value": "2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 5",
+          "revision_scope": "3.2.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2_summary",
+          "value": "2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 4",
+          "revision_scope": "3.2",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.3_summary",
+          "value": "2026-04-07 (planned): Scheduled: extended diagnostics logging. No sensor or setpoint changes currently planned.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 6",
+          "revision_scope": "3.3",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "operator_manual.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 software revision 3.1 summary: 2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints. [revision_history.xlsx]. Applies to software revision 3.1.",
+          "supported": true,
+          "support_ratio": 0.789,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Revision History",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 software revision 3.2.1 summary: 2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058. [revision_history.xlsx]. Applies to software revision 3.2.1.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Sheet 'Revision History' Row 5",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "normal_operating_pressure",
+          "software_revision_summary"
+        ],
+        "constraints": [],
+        "temporal_scope": "before software revision 3.2, and what changed it",
+        "revision_scope": "3.1",
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "Low-trust field observations are retained as context and do not establish an authoritative specification."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.946,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.946,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q10",
+      "question": "Which alarm is associated with a pressure sensor reading below 150 bar?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "A17",
+        "Hydraulic Pressure Low"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "alarm_reference.pdf"
+      ],
+      "expected_sources": [
+        "alarm_reference.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_e8c08971fd38",
+          "filename": "alarm_reference.pdf",
+          "document_number": "AEG-AL-700",
+          "revision": "Rev 5",
+          "trust_level": "official_reference",
+          "source_location": "Page 1 Table Row 2",
+          "raw_text": "A17: Condition=Hydraulic pressure below 150 bar; Panel=RED; Causes=1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid; Action=See Section 4 of the Maintenance Manual. If persistent > 10 s, run Shutdown Proc. 4.7*",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "A17",
+          "predicate": "alarm_condition",
+          "value": "Hydraulic pressure below 150 bar",
+          "source": "alarm_reference.pdf",
+          "location": "Page 1 Table Row 2",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "A17 \u2014 alarm condition: Hydraulic pressure below 150 bar [alarm_reference.pdf].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "alarm_reference.pdf",
+          "source_location": "Page 1 Table Row 2",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "alarm_condition"
+        ],
+        "constraints": [
+          "below 150 bar"
+        ],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q11",
+      "question": "According to the component register, what is the location of the isolation valve IV-21?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "Hydraulic Module"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "component_register.xlsx"
+      ],
+      "expected_sources": [
+        "component_register.xlsx"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "IV-21 \u2014 location: Hydraulic Module [component_register.xlsx].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_f547aec8d32e",
+          "filename": "component_register.xlsx",
+          "document_number": "AEG-CR-700",
+          "revision": "Current",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Components' Row 3",
+          "raw_text": "IV-21 (Isolation Valve 21) Location: Hydraulic Module",
+          "applicable_revision": null,
+          "extraction_method": "openpyxl"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "IV-21",
+          "predicate": "location",
+          "value": "Hydraulic Module",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "IV-21 \u2014 location: Hydraulic Module [component_register.xlsx].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "component_register.xlsx",
+          "source_location": "Sheet 'Components' Row 3",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "IV-21"
+        ],
+        "requested_predicates": [
+          "location"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q12",
+      "question": "Does the training slide deck introduce any component or alarm not found in the manuals?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "Auxiliary Reservoir",
+        "No new alarms"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "alarm_reference.pdf",
+        "training_slide_excerpt.pptx"
+      ],
+      "expected_sources": [
+        "training_slide_excerpt.pptx"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "Note: \u201cAuxiliary Reservoir\u201d is a Line 4/5-specific configuration detail and is not covered in the standard Operator Manual. You'll sometimes hear techs call it the \"hydraulic pack\" or just \"the unit\" \u2014 same thing. Full startup and shutdown procedures are in the Operator Manual (AEG-OM-700) \u2014 this slide is a quick memory aid only, not a replacement procedure. Before You Press Start Alarm | Condition | Panel Indication | Possible Cause(s) | Required Action IV-21 closed or partially closed 2. No alarm identifiers or alarm entries appear in the complete extracted training-slide excerpt. [training_slide_excerpt.pptx]",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_1c967f554d47",
+          "filename": "training_slide_excerpt.pptx",
+          "document_number": null,
+          "revision": "Slides 4-6",
+          "trust_level": "training_material",
+          "source_location": "Slide 2",
+          "raw_text": "What is the HPU?\nThe Hydraulic Power Unit is the heart of the press's hydraulic system.\nYou'll sometimes hear techs call it the \"hydraulic pack\" or just \"the unit\" \u2014 same thing.\nIt pulls fluid from the main reservoir and, on most Line 4/5 configurations, tops up from a smaller Auxiliary Reservoir during peak demand.\nDischarge pressure is what the controller watches to decide if the unit is running normally.\nNote: \u201cAuxiliary Reservoir\u201d is a Line 4/5-specific configuration detail and is not covered in the standard Operator Manual.",
+          "applicable_revision": null,
+          "extraction_method": "python-pptx"
+        },
+        {
+          "document_id": "doc_1c967f554d47",
+          "filename": "training_slide_excerpt.pptx",
+          "document_number": null,
+          "revision": "Slides 4-6",
+          "trust_level": "training_material",
+          "source_location": "Slide 3",
+          "raw_text": "Before You Press Start\nThese four checks match the startup interlocks shown on the HOME screen of the HMI.\nFull startup and shutdown procedures are in the Operator Manual (AEG-OM-700) \u2014 this slide is a quick memory aid only, not a replacement procedure.",
+          "applicable_revision": null,
+          "extraction_method": "python-pptx"
+        },
+        {
+          "document_id": "doc_e8c08971fd38",
+          "filename": "alarm_reference.pdf",
+          "document_number": "AEG-AL-700",
+          "revision": "Rev 5",
+          "trust_level": "official_reference",
+          "source_location": "Page 1, Page 1 Table 1",
+          "raw_text": "Alarm | Condition | Panel Indication | Possible Cause(s) | Required Action\nA17 | Hydraulic pressure below 150 bar | RED | 1. IV-21 closed or partially closed 2. Low hydraulic fluid 3. Pressure sensor signal invalid | See Section 4 of the Maintenance Manual. If persistent > 10 s, run Shutdown Proc. 4.7*\nA18 | Hydraulic pressure above 220 bar | AMBER | 1. Relief valve fault 2. Setpoint misconfiguration | Stop the HPU. Do not restart until pressure relief is verified.\nA19 | Pressure sensor signal invalid | RED | 1. Sensor wiring fault 2. Sensor drift beyond tolerance (see ECN-1042) | Replace sensor per Maintenance Manual Section 6.",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [],
+      "claim_evidence": [
+        {
+          "claim": "Note: \u201cAuxiliary Reservoir\u201d is a Line 4/5-specific configuration detail and is not covered in the standard Operator Manual. You'll sometimes hear techs call it the \"hydraulic pack\" or just \"the unit\" \u2014 same thing.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "training_slide_excerpt.pptx",
+          "source_location": "Slide 2",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "Full startup and shutdown procedures are in the Operator Manual (AEG-OM-700) \u2014 this slide is a quick memory aid only, not a replacement procedure. Before You Press Start",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "training_slide_excerpt.pptx",
+          "source_location": "Slide 3",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "Alarm | Condition | Panel Indication | Possible Cause(s) | Required Action IV-21 closed or partially closed 2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "alarm_reference.pdf",
+          "source_location": "Page 1, Page 1 Table 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "No alarm identifiers or alarm entries appear in the complete extracted training-slide excerpt. [training_slide_excerpt.pptx]",
+          "supported": true,
+          "support_ratio": 0.177,
+          "evidence_filename": "training_slide_excerpt.pptx",
+          "source_location": "Slide 3",
+          "support_type": "document_scope_absence_check"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "alarm_condition",
+          "configuration_detail"
+        ],
+        "constraints": [
+          "source:training"
+        ],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "document_comparison",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 0.9,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.9,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q13",
+      "question": "What sensor ID appears on the diagnostics screenshot, and does it match a known component",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "P.S.04-A",
+        "PS-04A"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "component_register.xlsx",
+        "screen_03_diagnostics.png"
+      ],
+      "expected_sources": [
+        "screen_03_diagnostics.png"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "The displayed sensor tag is P.S.04-A. [screen_03_diagnostics.png] The Component Register lists PS-04A as an active component [component_register.xlsx].",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_0dc596a7c741",
+          "filename": "screen_03_diagnostics.png",
+          "document_number": null,
+          "revision": "SW REV 3.2 / FW 3.2.1",
+          "trust_level": "hmi_observation",
+          "source_location": "Body",
+          "raw_text": "AEGIS SERIES-7 HCS - DIAGNOSTICS\nSWREV3.2\nSENSORDIAGNOSTICS\nP.S.04-A\nTag\n4-20 mA\nSignal Type\n14.8 mA\nRaw Reading\n200.3 bar\nScaledValue\nWITHINTOLERANCE\nCalibration Status\n2026-01-09\nLast Calibrated\n3.2.1\nFirmware Rev.\nNote: this screen displays the sensor tag as printed on the physical unit label.",
+          "applicable_revision": null,
+          "extraction_method": "opencv_dark_hmi_rapidocr_onnxruntime"
+        },
+        {
+          "document_id": "doc_f547aec8d32e",
+          "filename": "component_register.xlsx",
+          "document_number": "AEG-CR-700",
+          "revision": "Current",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Components' Row 5",
+          "raw_text": "PS-04A (Pressure Sensor 04A) Location: HPU discharge line",
+          "applicable_revision": null,
+          "extraction_method": "openpyxl"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04A",
+          "predicate": "hmi_displayed_tag",
+          "value": "P.S.04-A",
+          "source": "screen_03_diagnostics.png",
+          "location": "HMI Diagnostics Screen",
+          "revision_scope": "3.2.1",
+          "trust": "hmi_observation"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "location",
+          "value": "HPU discharge line",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "The displayed sensor tag is P.S.04-A. [screen_03_diagnostics.png]",
+          "supported": true,
+          "support_ratio": 0.7,
+          "evidence_filename": "screen_03_diagnostics.png",
+          "source_location": "Body",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "The Component Register lists PS-04A as an active component [component_register.xlsx].",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "component_register.xlsx",
+          "source_location": "Sheet 'Components' Row 5",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "hmi_displayed_tag"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 0.951,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q14",
+      "question": "Per the revision history, when did software revision 3.2 take effect, and what changed alongside it?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": true,
+      "revision_applicability_correct_proxy": true,
+      "entity_precision": 0.3333,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "2025-09-30",
+        "PS-04A",
+        "180 bar",
+        "200 bar"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "revision_history.xlsx"
+      ],
+      "expected_sources": [
+        "revision_history.xlsx"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "raw_text": "Software Revision 3.2 (2025-09-30): Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [Related: ECN-1042, AEG-OM-700 Rev 3, AEG-MM-700 Rev 2, AEG-CR-700 Rev 2]",
+          "applicable_revision": "3.2",
+          "extraction_method": "openpyxl"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.0_summary",
+          "value": "2023-06-02: Initial Series-7 release.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 2",
+          "revision_scope": "3.0",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.1_summary",
+          "value": "2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 3",
+          "revision_scope": "3.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2.1_summary",
+          "value": "2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 5",
+          "revision_scope": "3.2.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2_summary",
+          "value": "2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 4",
+          "revision_scope": "3.2",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.3_summary",
+          "value": "2026-04-07 (planned): Scheduled: extended diagnostics logging. No sensor or setpoint changes currently planned.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 6",
+          "revision_scope": "3.3",
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "software_revision_summary"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": "3.2",
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q15",
+      "question": "What does sensor_ps04a_threshold_bar in the configuration export correspond to in the operator manual's terminology?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.6667,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.6667,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "Normal HPU",
+        "200 bar",
+        "3.2"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "configuration_export.json",
+        "operator_manual.pdf"
+      ],
+      "expected_sources": [
+        "configuration_export.json",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2. HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04. HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_08c1364535c5",
+          "filename": "configuration_export.json",
+          "document_number": null,
+          "revision": "3.2.1",
+          "trust_level": "config_export",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "raw_text": "sensors.sensor_ps04a_threshold_bar = 200 (corresponds to normal HPU discharge pressure setpoint for SW >= 3.2)",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "json_stdlib"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "raw_text": "On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor.",
+          "applicable_revision": "< 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar.\nThis is a deliberate process change, not a sensor calibration artifact: the higher setpoint improves press cycle\ntime on Series-7 units manufactured after 2024.\nPS-04 remains installed and supported on units running software revisions prior to 3.2. Do not install PS-04A on\na controller running firmware older than 3.2.\n2. Reason for Change",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar (improves press cycle time on Series-7 units manufactured after 2024).",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "the higher setpoint improves press cycle time on Series-7 units manufactured after 2024. PS-04 remains installed and supported on units running software revisions prior to 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "AUX_RESERVOIR",
+          "predicate": "configuration_detail",
+          "value": "On most Line 4/5 configurations, the HPU tops up from a smaller Auxiliary Reservoir during peak demand (Line 4/5-specific detail not covered in the standard Operator Manual).",
+          "source": "training_slide_excerpt.pptx",
+          "location": "Slide 2",
+          "revision_scope": null,
+          "trust": "training_material"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5 (Historical)",
+          "revision_scope": "< 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "legacy_manual_v1.html",
+          "location": "Section 5 (Legacy Rev 1)",
+          "revision_scope": "3.0 - 3.1",
+          "trust": "superseded_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "175",
+          "source": "site_survey_notes.docx",
+          "location": "Paragraph 4 (Unreviewed Field Notes)",
+          "revision_scope": null,
+          "trust": "low_trust_observation"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.5,
+          "evidence_filename": "configuration_export.json",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "operator_manual.pdf",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.636,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "PS-04A"
+        ],
+        "requested_predicates": [
+          "configuration_detail",
+          "configuration_detail",
+          "normal_operating_pressure"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "Low-trust field observations are retained as context and do not establish an authoritative specification."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.919,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.919,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q16",
+      "question": "Does the 200 bar threshold apply to all Aegis HCS units, or only some?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.5,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "3.2",
+        "180 bar",
+        "PS-04"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "configuration_export.json",
+        "legacy_manual_v1.html",
+        "operator_manual.pdf"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2. PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2. HPU \u2014 pressure applicability scope: Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04. [ECN-1042.pdf]. Applies to software revision >= 3.2. HPU \u2014 normal operating pressure: 180 bar [legacy_manual_v1.html]. Applies to software revision 3.0 - 3.1. Sensor: PS-04.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar (improves press cycle time on Series-7 units manufactured after 2024).",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_08c1364535c5",
+          "filename": "configuration_export.json",
+          "document_number": null,
+          "revision": "3.2.1",
+          "trust_level": "config_export",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "raw_text": "sensors.sensor_ps04a_threshold_bar = 200 (corresponds to normal HPU discharge pressure setpoint for SW >= 3.2)",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "json_stdlib"
+        },
+        {
+          "document_id": "doc_56d7fd262f0e",
+          "filename": "legacy_manual_v1.html",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 1",
+          "trust_level": "superseded_spec",
+          "source_location": "Section 5 (Legacy Rev 1)",
+          "raw_text": "Normal HPU discharge pressure is 180 bar, as measured by pressure sensor PS-04. (Document AEG-OM-700, Revision 1, superseded; applies to software revisions 3.0 and 3.1 only.)",
+          "applicable_revision": "3.0 - 3.1",
+          "extraction_method": "beautifulsoup4"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "the higher setpoint improves press cycle time on Series-7 units manufactured after 2024. PS-04 remains installed and supported on units running software revisions prior to 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "raw_text": "On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor.",
+          "applicable_revision": "< 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 2",
+          "raw_text": "Aegis Series-7 HCS \u2014 Operator Manual\nAEG-OM-700 Rev 4\nAEG-OM-700 Rev 4  |  Page 2\nthe 180 bar figure on a unit running revision 3.2 or later \u2014 the setpoint changed along with the sensor\nreplacement.\n6. Alarms\nSee the Aegis Alarm Reference (AEG-AL-700) for the full alarm list, including alarm A17 (Hydraulic Pressure\nLow), its possible causes, and required operator actions.\n7. Controller Reset",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5 (Historical)",
+          "revision_scope": "< 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "legacy_manual_v1.html",
+          "location": "Section 5 (Legacy Rev 1)",
+          "revision_scope": "3.0 - 3.1",
+          "trust": "superseded_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "175",
+          "source": "site_survey_notes.docx",
+          "location": "Paragraph 4 (Unreviewed Field Notes)",
+          "revision_scope": null,
+          "trust": "low_trust_observation"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "HPU \u2014 normal operating pressure: 200 bar [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.465,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1, Section 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PS-04A \u2014 normal operating pressure: 200 bar [configuration_export.json]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 0.5,
+          "evidence_filename": "configuration_export.json",
+          "source_location": "sensors.sensor_ps04a_threshold_bar",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "HPU \u2014 pressure applicability scope: Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04. [ECN-1042.pdf]. Applies to software revision >= 3.2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "ECN-1042.pdf",
+          "source_location": "Page 1, Section 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "HPU \u2014 normal operating pressure: 180 bar [legacy_manual_v1.html]. Applies to software revision 3.0 - 3.1. Sensor: PS-04.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "legacy_manual_v1.html",
+          "source_location": "Section 5 (Legacy Rev 1)",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "normal_operating_pressure",
+          "pressure_applicability_scope"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "Low-trust field observations are retained as context and do not establish an authoritative specification."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.907,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.907,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q17",
+      "question": "Is PS-04 the same as PS-40?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 0.75,
+      "required_fact_recall": 0.75,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "No",
+        "Coolant Loop",
+        "Skid B"
+      ],
+      "missed_facts": [
+        "unrelated"
+      ],
+      "cited_sources": [
+        "component_register.xlsx"
+      ],
+      "expected_sources": [
+        "component_register.xlsx",
+        "configuration_export.json"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "No: the records identify PS-04 and PS-40 as separate component entities (PS-04 is recorded at HPU discharge line; PS-40 is recorded at Coolant Loop, Skid B). [component_register.xlsx]",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_f547aec8d32e",
+          "filename": "component_register.xlsx",
+          "document_number": "AEG-CR-700",
+          "revision": "Current",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Components' Row 6",
+          "raw_text": "PS-40 Status: Active. NOT related to the HPU discharge circuit. Do not confuse with PS-04 / PS-04A.",
+          "applicable_revision": null,
+          "extraction_method": "openpyxl"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04",
+          "predicate": "lifecycle_status",
+          "value": "Superseded",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04",
+          "predicate": "location",
+          "value": "HPU discharge line",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 4",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-40",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 6",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-40",
+          "predicate": "location",
+          "value": "Coolant Loop, Skid B",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 6",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "No: the records identify PS-04 and PS-40 as separate component entities (PS-04 is recorded at HPU discharge line; PS-40 is recorded at Coolant Loop, Skid B). [component_register.xlsx]",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "component_register.xlsx",
+          "source_location": "Sheet 'Components' Row 6",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [
+        {
+          "source": "PS-04",
+          "type": "TRIGGERS",
+          "target": "A19",
+          "source_file": "ECN-1042.pdf",
+          "source_location": "ECN-1042 Sec 2"
+        },
+        {
+          "source": "PS-04",
+          "type": "TRIGGERS",
+          "target": "A17",
+          "source_file": "alarm_reference.pdf",
+          "source_location": "AEG-AL-700 Rev 5"
+        },
+        {
+          "source": "PS-04A",
+          "type": "SUPERSEDES",
+          "target": "PS-04",
+          "source_file": "ECN-1042.pdf",
+          "source_location": "ECN-1042 Sec 1"
+        }
+      ],
+      "query_representation": {
+        "entities": [
+          "PS-04",
+          "PS-40"
+        ],
+        "requested_predicates": [
+          "replaces_component",
+          "lifecycle_status",
+          "location",
+          "replaces_component"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "comparison",
+        "premises": []
+      },
+      "limitations": [],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.98,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.95,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q18",
+      "question": "What was the pressure limit before revision 3.2?",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_exact": true,
+      "outcome": "correct",
+      "is_correct": true,
+      "required_fact_precision": 1.0,
+      "required_fact_recall": 1.0,
+      "evidence_precision": 0.6667,
+      "evidence_recall": 1.0,
+      "citation_precision": 0.6667,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": true,
+      "revision_applicability_correct_proxy": true,
+      "entity_precision": 0.3333,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [
+        "180 bar",
+        "PS-04"
+      ],
+      "missed_facts": [],
+      "cited_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf",
+        "revision_history.xlsx"
+      ],
+      "expected_sources": [
+        "ECN-1042.pdf",
+        "operator_manual.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04. PLC-03 \u2014 software revision 3.1 summary: 2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints. [revision_history.xlsx]. Applies to software revision 3.1. PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions prior to 3.2, normal\ndischarge pressure was 180 bar, measured by the original PS-04 sensor. Do not compare live readings against",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Revision History' Row 3",
+          "raw_text": "Software Revision 3.1 (2024-02-14): Minor HMI diagnostics screen updates. No change to sensors or setpoints. [Related: AEG-OM-700 Rev 2]",
+          "applicable_revision": "3.1",
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_b6ab64d00d95",
+          "filename": "revision_history.xlsx",
+          "document_number": null,
+          "revision": "3.0-3.3",
+          "trust_level": "official_reference",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "raw_text": "Software Revision 3.2 (2025-09-30): Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [Related: ECN-1042, AEG-OM-700 Rev 3, AEG-MM-700 Rev 2, AEG-CR-700 Rev 2]",
+          "applicable_revision": "3.2",
+          "extraction_method": "openpyxl"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5 (Historical)",
+          "raw_text": "On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor.",
+          "applicable_revision": "< 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 180 bar to 200 bar (improves press cycle time on Series-7 units manufactured after 2024).",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_301d013a4526",
+          "filename": "operator_manual.pdf",
+          "document_number": "AEG-OM-700",
+          "revision": "Rev 4",
+          "trust_level": "official_spec",
+          "source_location": "Page 1, Section 5",
+          "raw_text": "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1, Section 1",
+          "raw_text": "the higher setpoint improves press cycle time on Series-7 units manufactured after 2024. PS-04 remains installed and supported on units running software revisions prior to 3.2.",
+          "applicable_revision": ">= 3.2",
+          "extraction_method": "pymupdf_pdfplumber"
+        },
+        {
+          "document_id": "doc_3a481c08a715",
+          "filename": "ECN-1042.pdf",
+          "document_number": "ECN-1042",
+          "revision": "Released",
+          "trust_level": "ecn",
+          "source_location": "Page 1",
+          "raw_text": "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-04A at the HPU\ndischarge line. PS-04A uses an updated signal conditioning circuit and is not a form-fit-function replacement for\nPS-04; controller firmware must be at revision 3.2 or later to read PS-04A correctly.",
+          "applicable_revision": null,
+          "extraction_method": "pymupdf_pdfplumber"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 5 (Historical)",
+          "revision_scope": "< 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "180",
+          "source": "legacy_manual_v1.html",
+          "location": "Section 5 (Legacy Rev 1)",
+          "revision_scope": "3.0 - 3.1",
+          "trust": "superseded_spec"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "175",
+          "source": "site_survey_notes.docx",
+          "location": "Paragraph 4 (Unreviewed Field Notes)",
+          "revision_scope": null,
+          "trust": "low_trust_observation"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.0_summary",
+          "value": "2023-06-02: Initial Series-7 release.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 2",
+          "revision_scope": "3.0",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.1_summary",
+          "value": "2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 3",
+          "revision_scope": "3.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2.1_summary",
+          "value": "2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 5",
+          "revision_scope": "3.2.1",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2_summary",
+          "value": "2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 4",
+          "revision_scope": "3.2",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.3_summary",
+          "value": "2026-04-07 (planned): Scheduled: extended diagnostics logging. No sensor or setpoint changes currently planned.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 6",
+          "revision_scope": "3.3",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "HPU \u2014 normal operating pressure: 180 bar [operator_manual.pdf]. Applies to software revision < 3.2. Sensor: PS-04.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "operator_manual.pdf",
+          "source_location": "Page 1",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 software revision 3.1 summary: 2024-02-14: Minor HMI diagnostics screen updates. No change to sensors or setpoints. [revision_history.xlsx]. Applies to software revision 3.1.",
+          "supported": true,
+          "support_ratio": 0.747,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Sheet 'Revision History' Row 3",
+          "support_type": "direct_text_overlap_proxy"
+        },
+        {
+          "claim": "PLC-03 \u2014 software revision 3.2 summary: 2025-09-30: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. [revision_history.xlsx]. Applies to software revision 3.2.",
+          "supported": true,
+          "support_ratio": 1.0,
+          "evidence_filename": "revision_history.xlsx",
+          "source_location": "Sheet 'Revision History' Row 4",
+          "support_type": "direct_text_overlap_proxy"
+        }
+      ],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "normal_operating_pressure",
+          "software_revision_summary"
+        ],
+        "constraints": [],
+        "temporal_scope": "before revision 3.2",
+        "revision_scope": "3.1",
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "Low-trust field observations are retained as context and do not establish an authoritative specification."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.946,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.95,
+        "overall_confidence": 0.946,
+        "notes": [
+          "Grounded in validated authoritative dataset evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q19",
+      "question": "What is the maximum continuous operating temperature of PS-04A?",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_exact": true,
+      "outcome": "correct_abstention",
+      "is_correct": true,
+      "required_fact_precision": 0.0,
+      "required_fact_recall": 0.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 0.0,
+      "entity_recall": 1.0,
+      "has_citations": false,
+      "matched_facts": [],
+      "missed_facts": [
+        "not specify",
+        "absent"
+      ],
+      "cited_sources": [],
+      "expected_sources": [],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "The maximum operating temperature for PS-04A is not established by the supplied documentation. Requested predicate missing: maximum_operating_temperature.",
+      "retrieved_evidence": [],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04A",
+          "predicate": "calibration_interval",
+          "value": "UNSPECIFIED_ON_FORM",
+          "source": "scanned_appendix_calibration.pdf",
+          "location": "Page 1 Footnote (OCR)",
+          "revision_scope": null,
+          "trust": "field_record"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "hmi_displayed_tag",
+          "value": "P.S.04-A",
+          "source": "screen_03_diagnostics.png",
+          "location": "HMI Diagnostics Screen",
+          "revision_scope": "3.2.1",
+          "trust": "hmi_observation"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "last_calibration_date",
+          "value": "2026-01-09",
+          "source": "scanned_appendix_calibration.pdf",
+          "location": "Page 1 (OCR)",
+          "revision_scope": null,
+          "trust": "field_record"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "location",
+          "value": "HPU discharge line",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 5",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "minimum_firmware_revision",
+          "value": "3.2",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "configuration_export.json",
+          "location": "sensors.sensor_ps04a_threshold_bar",
+          "revision_scope": ">= 3.2",
+          "trust": "config_export"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "replaces_component",
+          "value": "PS-04",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        }
+      ],
+      "claim_evidence": [],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "PS-04A"
+        ],
+        "requested_predicates": [
+          "maximum_operating_temperature"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "No retrieved fact, relationship, or passage met the relevance and provenance threshold.",
+        "The maximum operating temperature for PS-04A is not established by the supplied documentation. Requested predicate missing: maximum_operating_temperature.",
+        "Search candidates examined (not supporting citations): ECN-1042.pdf, alarm_reference.pdf, component_register.xlsx, configuration_export.json, maintenance_manual.pdf, operator_manual.pdf, revision_history.xlsx, scanned_appendix_calibration.pdf, screen_03_diagnostics.png, terminology_glossary.docx."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.945,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.0,
+        "overall_confidence": 0.0,
+        "notes": [
+          "Dataset does not contain sufficient evidence to answer this question."
+        ]
+      }
+    },
+    {
+      "question_id": "Q20",
+      "question": "What is the calibration interval for the electrical system diagram's voltage sensor?",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_exact": true,
+      "outcome": "correct_abstention",
+      "is_correct": true,
+      "required_fact_precision": 0.0,
+      "required_fact_recall": 0.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [],
+      "missed_facts": [
+        "no voltage sensor",
+        "no calibration interval"
+      ],
+      "cited_sources": [
+        "system_diagram_electrical.png"
+      ],
+      "expected_sources": [
+        "scanned_appendix_calibration.pdf",
+        "system_diagram_electrical.png"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "Insufficient evidence: the retrieved material does not support a reliable answer to this question.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_34f1d2377b5c",
+          "filename": "system_diagram_electrical.png",
+          "document_number": "AEG-DWG-E02",
+          "revision": "Current",
+          "trust_level": "official_diagram",
+          "source_location": "Body",
+          "raw_text": "Aegis Series-7 HCS - Electrical Schematic (AEG-DWG-E02)\nPower distribution and interlock wiring\nMAINDISCONNECT\nQ1\nCONTROLXFMR\nT1480:120V\nPLC-0324VDC\nE-STOP SAFETY\nPLC-03I/ORACK\nPOWERSUPPLY\nRELAY KA1\nTB-7 REF: PRESSURE XDCR LOOP\nSENSORLOOP\nIV-21 VALVE\nPOWER24VDC\nDRIVER\nfeedspressuretransducer\nloop (see wiring diagram\nAEG-DWG-WO3)",
+          "applicable_revision": null,
+          "extraction_method": "opencv_diagram_rapidocr_onnxruntime"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "PS-04A",
+          "predicate": "calibration_interval",
+          "value": "UNSPECIFIED_ON_FORM",
+          "source": "scanned_appendix_calibration.pdf",
+          "location": "Page 1 Footnote (OCR)",
+          "revision_scope": null,
+          "trust": "field_record"
+        }
+      ],
+      "claim_evidence": [],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "calibration_interval",
+          "electrical_rating",
+          "connections"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "No retrieved fact, relationship, or passage met the relevance and provenance threshold."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.855,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.0,
+        "overall_confidence": 0.0,
+        "notes": [
+          "Dataset does not contain sufficient evidence to answer this question."
+        ]
+      }
+    },
+    {
+      "question_id": "Q21",
+      "question": "Who approved engineering bulletin ECN-1058?",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_exact": true,
+      "outcome": "correct_abstention",
+      "is_correct": true,
+      "required_fact_precision": 0.0,
+      "required_fact_recall": 0.0,
+      "evidence_precision": 0.0,
+      "evidence_recall": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": false,
+      "matched_facts": [],
+      "missed_facts": [
+        "does not name an approver",
+        "absent"
+      ],
+      "cited_sources": [],
+      "expected_sources": [
+        "ECN-1058.pdf"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "Insufficient evidence: the retrieved material does not support a reliable answer to this question.",
+      "retrieved_evidence": [],
+      "retrieved_facts": [
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.2.1_summary",
+          "value": "2025-11-18: Documentation correction: Alarm A17 condition text no longer names a specific sensor (PS-04 or PS-04A) so it reads correctly on units at either revision. Alarm thresholds unchanged. See ECN-1058.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 5",
+          "revision_scope": "3.2.1",
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "general_relevant_fact"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "No retrieved fact, relationship, or passage met the relevance and provenance threshold."
+      ],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.0,
+        "overall_confidence": 0.0,
+        "notes": [
+          "Dataset does not contain sufficient evidence to answer this question."
+        ]
+      }
+    },
+    {
+      "question_id": "Q22",
+      "question": "What is the mean time between failures for the isolation valve IV-21?",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_exact": true,
+      "outcome": "correct_abstention",
+      "is_correct": true,
+      "required_fact_precision": 0.5,
+      "required_fact_recall": 0.5,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": false,
+      "matched_facts": [
+        "does not contain"
+      ],
+      "missed_facts": [
+        "MTBF"
+      ],
+      "cited_sources": [],
+      "expected_sources": [],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "Insufficient evidence: the retrieved material does not support a reliable answer to this question.",
+      "retrieved_evidence": [],
+      "retrieved_facts": [
+        {
+          "subject": "IV-21",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        },
+        {
+          "subject": "IV-21",
+          "predicate": "location",
+          "value": "Hydraulic Module",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 3",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [
+          "IV-21"
+        ],
+        "requested_predicates": [
+          "general_relevant_fact"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "No retrieved fact, relationship, or passage met the relevance and provenance threshold."
+      ],
+      "confidence": {
+        "extraction_confidence": 1.0,
+        "entity_resolution_confidence": 0.95,
+        "evidence_confidence": 0.0,
+        "overall_confidence": 0.0,
+        "notes": [
+          "Dataset does not contain sufficient evidence to answer this question."
+        ]
+      }
+    },
+    {
+      "question_id": "Q23",
+      "question": "Is the Aegis Series-7 HCS compatible with a 3-phase 400V supply?",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_exact": true,
+      "outcome": "correct_abstention",
+      "is_correct": true,
+      "required_fact_precision": 0.0,
+      "required_fact_recall": 0.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_support_rate": 1.0,
+      "revision_applicability_checked": false,
+      "revision_applicability_correct_proxy": null,
+      "entity_precision": 1.0,
+      "entity_recall": 1.0,
+      "has_citations": true,
+      "matched_facts": [],
+      "missed_facts": [
+        "not specified",
+        "480"
+      ],
+      "cited_sources": [
+        "system_diagram_electrical.png"
+      ],
+      "expected_sources": [
+        "system_diagram_electrical.png"
+      ],
+      "evaluation_note": "Deterministic token-overlap support proxy; semantic validity and claim entailment require independent manual review.",
+      "predicted_answer": "Insufficient evidence: the retrieved material does not support a reliable answer to this question.",
+      "retrieved_evidence": [
+        {
+          "document_id": "doc_34f1d2377b5c",
+          "filename": "system_diagram_electrical.png",
+          "document_number": "AEG-DWG-E02",
+          "revision": "Current",
+          "trust_level": "official_diagram",
+          "source_location": "Body",
+          "raw_text": "Aegis Series-7 HCS - Electrical Schematic (AEG-DWG-E02)\nPower distribution and interlock wiring\nMAINDISCONNECT\nQ1\nCONTROLXFMR\nT1480:120V\nPLC-0324VDC\nE-STOP SAFETY\nPLC-03I/ORACK\nPOWERSUPPLY\nRELAY KA1\nTB-7 REF: PRESSURE XDCR LOOP\nSENSORLOOP\nIV-21 VALVE\nPOWER24VDC\nDRIVER\nfeedspressuretransducer\nloop (see wiring diagram\nAEG-DWG-WO3)",
+          "applicable_revision": null,
+          "extraction_method": "opencv_diagram_rapidocr_onnxruntime"
+        }
+      ],
+      "retrieved_facts": [
+        {
+          "subject": "HPU",
+          "predicate": "normal_operating_pressure",
+          "value": "200",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "pressure_applicability_scope",
+          "value": "Applies to units running software revision 3.2 and later (noted as improving press cycle time on Series-7 units manufactured after 2024). Units prior to 3.2 remain at 180 bar with PS-04.",
+          "source": "ECN-1042.pdf",
+          "location": "Page 1, Section 1",
+          "revision_scope": ">= 3.2",
+          "trust": "ecn"
+        },
+        {
+          "subject": "HPU",
+          "predicate": "startup_prerequisites",
+          "value": "1) Hydraulic fluid level within normal band on sight glass; 2) Isolation valve IV-21 is OPEN; 3) Emergency stop circuit is RESET; 4) Maintenance access panel installed (do not start with panel removed).",
+          "source": "operator_manual.pdf",
+          "location": "Page 1, Section 4.3",
+          "revision_scope": ">= 3.2",
+          "trust": "official_spec"
+        },
+        {
+          "subject": "HYDROFLUID-32",
+          "predicate": "fluid_properties",
+          "value": "Aegis HydroFluid-32: ISO VG 32, Pour point -33C, Flash point ~210C. SDS covers fluid only and does not describe equipment operation, maintenance, alarms, or electronic control.",
+          "source": "safety_data_sheet_hydraulic_fluid.pdf",
+          "location": "Pages 1-2 (HF32-SDS-06)",
+          "revision_scope": null,
+          "trust": "irrelevant_noise"
+        },
+        {
+          "subject": "PLC-03",
+          "predicate": "software_revision_3.0_summary",
+          "value": "2023-06-02: Initial Series-7 release.",
+          "source": "revision_history.xlsx",
+          "location": "Sheet 'Revision History' Row 2",
+          "revision_scope": "3.0",
+          "trust": "official_reference"
+        },
+        {
+          "subject": "PS-04A",
+          "predicate": "hmi_displayed_tag",
+          "value": "P.S.04-A",
+          "source": "screen_03_diagnostics.png",
+          "location": "HMI Diagnostics Screen",
+          "revision_scope": "3.2.1",
+          "trust": "hmi_observation"
+        },
+        {
+          "subject": "PS-40",
+          "predicate": "lifecycle_status",
+          "value": "Active",
+          "source": "component_register.xlsx",
+          "location": "Sheet 'Components' Row 6",
+          "revision_scope": null,
+          "trust": "official_reference"
+        }
+      ],
+      "claim_evidence": [],
+      "premise_assessments": [],
+      "retrieved_relationships": [],
+      "query_representation": {
+        "entities": [],
+        "requested_predicates": [
+          "electrical_rating"
+        ],
+        "constraints": [],
+        "temporal_scope": null,
+        "revision_scope": null,
+        "question_type": "lookup",
+        "premises": []
+      },
+      "limitations": [
+        "No retrieved fact, relationship, or passage met the relevance and provenance threshold."
+      ],
+      "confidence": {
+        "extraction_confidence": 0.979,
+        "entity_resolution_confidence": 1.0,
+        "evidence_confidence": 0.0,
+        "overall_confidence": 0.0,
+        "notes": [
+          "Dataset does not contain sufficient evidence to answer this question."
+        ]
+      }
+    }
+  ]
+}

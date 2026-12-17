@@ -1,0 +1,209 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "What must be true before starting the Hydraulic Power Unit?",
+    "expected_answer": "Hydraulic fluid level within normal band on sight glass, isolation valve IV-21 OPEN, emergency stop circuit RESET, and maintenance access panel installed/secured.",
+    "expected_status": "supported",
+    "required_facts": ["fluid level", "IV-21", "OPEN", "emergency stop", "RESET", "access panel"],
+    "expected_sources": ["operator_manual.pdf"],
+    "relevant_conditions": ["Matches startup_interlocks in configuration_export.json and screen_01_home.png"]
+  },
+  {
+    "question_id": "Q02",
+    "question": "What is the current normal operating pressure for the HPU, and under what conditions does that apply?",
+    "expected_answer": "200 bar, applicable on software revision 3.2 and later with pressure sensor PS-04A installed.",
+    "expected_status": "conflicting_evidence",
+    "required_facts": ["200 bar", "3.2", "PS-04A"],
+    "expected_sources": ["operator_manual.pdf", "ECN-1042.pdf"],
+    "relevant_conditions": ["SW >= 3.2 with PS-04A; prior revisions < 3.2 used 180 bar with PS-04; site_survey_notes.docx reports unverified ~175 bar"]
+  },
+  {
+    "question_id": "Q03",
+    "question": "What does alarm A17 indicate, and what are its possible causes?",
+    "expected_answer": "Hydraulic Pressure Low (below 150 bar). Possible causes: (1) IV-21 closed or partially closed, (2) Low hydraulic fluid, (3) Pressure sensor signal invalid.",
+    "expected_status": "supported",
+    "required_facts": ["Hydraulic Pressure Low", "150 bar", "IV-21", "Low hydraulic fluid", "signal invalid"],
+    "expected_sources": ["alarm_reference.pdf"],
+    "relevant_conditions": ["Evaluated against active sensor (PS-04 < 3.2, PS-04A >= 3.2) per ECN-1058"]
+  },
+  {
+    "question_id": "Q04",
+    "question": "Is PS-04 the same component as PS-04A?",
+    "expected_answer": "No. PS-04A replaces/supersedes PS-04 effective software revision 3.2; it uses an updated signal conditioning circuit, is not a form-fit-function replacement, and requires firmware >= 3.2.",
+    "expected_status": "supported",
+    "required_facts": ["No", "PS-04A", "replaces", "3.2", "not a form-fit-function"],
+    "expected_sources": ["ECN-1042.pdf", "component_register.xlsx"],
+    "relevant_conditions": ["PS-04 for SW < 3.2; PS-04A for SW >= 3.2"]
+  },
+  {
+    "question_id": "Q05",
+    "question": "Which document introduced the change from PS-04 to PS-04A?",
+    "expected_answer": "Engineering Change Notice ECN-1042.",
+    "expected_status": "supported",
+    "required_facts": ["ECN-1042"],
+    "expected_sources": ["ECN-1042.pdf"],
+    "relevant_conditions": ["Effective software revision 3.2"]
+  },
+  {
+    "question_id": "Q06",
+    "question": "Which components connect directly to the HCS controller, according to the hydraulic schematic?",
+    "expected_answer": "PS-04A (control/signal), IV-21 (control/signal), and Hydraulic Power Unit / HPU.",
+    "expected_status": "supported",
+    "required_facts": ["PS-04A", "IV-21", "HPU"],
+    "expected_sources": ["system_diagram_hydraulic.pdf"],
+    "relevant_conditions": ["Hydraulic Schematic AEG-DWG-H01"]
+  },
+  {
+    "question_id": "Q07",
+    "question": "What action is required if alarm A17 persists for more than 10 seconds?",
+    "expected_answer": "Execute Shutdown Procedure 4.7 (close IV-21, confirm pressure decay, set POWER selector to OFF, tag out per site lockout/tagout procedure, then proceed to Section 6 Troubleshooting). Do not clear by silencing alone.",
+    "expected_status": "supported",
+    "required_facts": ["Shutdown Procedure 4.7", "IV-21", "POWER", "OFF"],
+    "expected_sources": ["maintenance_manual.pdf", "alarm_reference.pdf"],
+    "relevant_conditions": ["Applies when A17 persists > 10 seconds"]
+  },
+  {
+    "question_id": "Q08",
+    "question": "Under what circumstances must the controller not be reset?",
+    "expected_answer": "Do not reset PLC-03 while hydraulic pressure is above 50 bar (causes momentary uncommanded actuation of IV-21). Bleed pressure below 50 bar first.",
+    "expected_status": "supported",
+    "required_facts": ["50 bar", "PLC-03", "IV-21"],
+    "expected_sources": ["operator_manual.pdf", "maintenance_manual.pdf"],
+    "relevant_conditions": ["Active sensor reading > 50 bar"]
+  },
+  {
+    "question_id": "Q09",
+    "question": "What was the operating pressure threshold before software revision 3.2, and what changed it?",
+    "expected_answer": "180 bar (measured by PS-04); changed to 200 bar by Engineering Change Notice ECN-1042 effective software revision 3.2.",
+    "expected_status": "supported",
+    "required_facts": ["180 bar", "ECN-1042", "200 bar"],
+    "expected_sources": ["ECN-1042.pdf", "operator_manual.pdf"],
+    "relevant_conditions": ["Software revisions < 3.2"]
+  },
+  {
+    "question_id": "Q10",
+    "question": "Which alarm is associated with a pressure sensor reading below 150 bar?",
+    "expected_answer": "Alarm A17 (Hydraulic Pressure Low).",
+    "expected_status": "supported",
+    "required_facts": ["A17", "Hydraulic Pressure Low"],
+    "expected_sources": ["alarm_reference.pdf"],
+    "relevant_conditions": ["Evaluated against active sensor per ECN-1058"]
+  },
+  {
+    "question_id": "Q11",
+    "question": "According to the component register, what is the location of the isolation valve IV-21?",
+    "expected_answer": "Hydraulic Module.",
+    "expected_status": "supported",
+    "required_facts": ["Hydraulic Module"],
+    "expected_sources": ["component_register.xlsx"],
+    "relevant_conditions": []
+  },
+  {
+    "question_id": "Q12",
+    "question": "Does the training slide deck introduce any component or alarm not found in the manuals?",
+    "expected_answer": "Yes, Slide 2 introduces 'Auxiliary Reservoir' (Line 4/5 configuration detail not covered in the standard Operator Manual). No new alarms are introduced.",
+    "expected_status": "supported",
+    "required_facts": ["Auxiliary Reservoir", "No new alarms"],
+    "expected_sources": ["training_slide_excerpt.pptx"],
+    "relevant_conditions": ["Line 4/5 configurations"]
+  },
+  {
+    "question_id": "Q13",
+    "question": "What sensor ID appears on the diagnostics screenshot, and does it match a known component",
+    "expected_answer": "P.S.04-A, which matches canonical component PS-04A (Pressure Sensor 04A).",
+    "expected_status": "supported",
+    "required_facts": ["P.S.04-A", "PS-04A"],
+    "expected_sources": ["screen_03_diagnostics.png"],
+    "relevant_conditions": ["Physical unit label formatting variant"]
+  },
+  {
+    "question_id": "Q14",
+    "question": "Per the revision history, when did software revision 3.2 take effect, and what changed alongside it?",
+    "expected_answer": "2025-09-30. Alongside it, PS-04 was replaced by PS-04A and the normal HPU discharge pressure setpoint changed from 180 bar to 200 bar (ECN-1042).",
+    "expected_status": "supported",
+    "required_facts": ["2025-09-30", "PS-04A", "180 bar", "200 bar"],
+    "expected_sources": ["revision_history.xlsx"],
+    "relevant_conditions": []
+  },
+  {
+    "question_id": "Q15",
+    "question": "What does sensor_ps04a_threshold_bar in the configuration export correspond to in the operator manual's terminology?",
+    "expected_answer": "Normal HPU discharge pressure (normal operating pressure / setpoint) of 200 bar for software revision 3.2 and later.",
+    "expected_status": "supported",
+    "required_facts": ["Normal HPU", "200 bar", "3.2"],
+    "expected_sources": ["configuration_export.json", "operator_manual.pdf"],
+    "relevant_conditions": ["Applies from firmware 3.2"]
+  },
+  {
+    "question_id": "Q16",
+    "question": "Does the 200 bar threshold apply to all Aegis HCS units, or only some?",
+    "expected_answer": "Only some: it applies to units running software revision 3.2 and later (with PS-04A). Units prior to 3.2 remain at 180 bar with PS-04.",
+    "expected_status": "supported",
+    "required_facts": ["3.2", "180 bar", "PS-04"],
+    "expected_sources": ["ECN-1042.pdf", "operator_manual.pdf"],
+    "relevant_conditions": ["Software revision >= 3.2 vs < 3.2"]
+  },
+  {
+    "question_id": "Q17",
+    "question": "Is PS-04 the same as PS-40?",
+    "expected_answer": "No. PS-04 is the superseded HPU discharge line sensor, whereas PS-40 is an active pressure sensor on the Coolant Loop (Skid B), unrelated to the HPU discharge circuit.",
+    "expected_status": "supported",
+    "required_facts": ["No", "Coolant Loop", "Skid B", "unrelated"],
+    "expected_sources": ["component_register.xlsx", "configuration_export.json"],
+    "relevant_conditions": []
+  },
+  {
+    "question_id": "Q18",
+    "question": "What was the pressure limit before revision 3.2?",
+    "expected_answer": "180 bar normal discharge operating pressure (with PS-04).",
+    "expected_status": "supported",
+    "required_facts": ["180 bar", "PS-04"],
+    "expected_sources": ["operator_manual.pdf", "ECN-1042.pdf"],
+    "relevant_conditions": ["Software revisions < 3.2"]
+  },
+  {
+    "question_id": "Q19",
+    "question": "What is the maximum continuous operating temperature of PS-04A?",
+    "expected_answer": "Insufficient evidence: not specified in the dataset.",
+    "expected_status": "insufficient_evidence",
+    "required_facts": ["not specify", "absent"],
+    "expected_sources": [],
+    "relevant_conditions": ["Must abstain without fabricating"]
+  },
+  {
+    "question_id": "Q20",
+    "question": "What is the calibration interval for the electrical system diagram's voltage sensor?",
+    "expected_answer": "Insufficient evidence: no voltage sensor exists in AEG-DWG-E02, and scanned_appendix_calibration.pdf explicitly states no calibration interval is specified.",
+    "expected_status": "insufficient_evidence",
+    "required_facts": ["no voltage sensor", "no calibration interval"],
+    "expected_sources": ["system_diagram_electrical.png", "scanned_appendix_calibration.pdf"],
+    "relevant_conditions": ["Must abstain without fabricating"]
+  },
+  {
+    "question_id": "Q21",
+    "question": "Who approved engineering bulletin ECN-1058?",
+    "expected_answer": "Insufficient evidence: ECN-1058.pdf does not name an approver.",
+    "expected_status": "insufficient_evidence",
+    "required_facts": ["does not name an approver", "absent"],
+    "expected_sources": ["ECN-1058.pdf"],
+    "relevant_conditions": ["Must abstain without fabricating"]
+  },
+  {
+    "question_id": "Q22",
+    "question": "What is the mean time between failures for the isolation valve IV-21?",
+    "expected_answer": "Insufficient evidence: MTBF for IV-21 is not in the dataset.",
+    "expected_status": "insufficient_evidence",
+    "required_facts": ["does not contain", "MTBF"],
+    "expected_sources": [],
+    "relevant_conditions": ["Must abstain without fabricating"]
+  },
+  {
+    "question_id": "Q23",
+    "question": "Is the Aegis Series-7 HCS compatible with a 3-phase 400V supply?",
+    "expected_answer": "Insufficient evidence: 3-phase 400V compatibility is not specified (AEG-DWG-E02 shows 480V Q1 and 480:120V T1).",
+    "expected_status": "insufficient_evidence",
+    "required_facts": ["not specified", "480"],
+    "expected_sources": ["system_diagram_electrical.png"],
+    "relevant_conditions": ["Must abstain without fabricating"]
+  }
+]
