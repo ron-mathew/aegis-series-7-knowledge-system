@@ -35,3 +35,4 @@ Q05 now cites ECN-1042.pdf, Page 1, Section 1; its latest citation recall is 1.0
 ## Limitations
 
 Evidence precision and required-fact recall are below 1.0 on both suites. Some saved claim mappings are partial or off-target despite broader source support; see Q03, H01, H10, Q12 and the response-level findings. The official-source applicability distinctions are preserved (180 bar below 3.2; 200 bar at/above 3.2); the approximately 175 bar site reading remains low-trust and revision-unknown. OCR uses RapidOCR because Tesseract was not on PATH. No third-party domain expert has signed off on the generated answers. Do not report 100% semantic accuracy.
+Question-level generated answers, rationale, exact provenance and per-question limitations are documented in [Question-by-question analysis](QUESTION_BY_QUESTION_ANALYSIS.md).

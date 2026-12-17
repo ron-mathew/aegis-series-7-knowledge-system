@@ -456,4 +456,4 @@ Additional project documentation:
 Aegis demonstrates a reproducible, evidence-oriented approach to industrial knowledge ingestion and retrieval, with its measured capabilities and limitations explicitly reported.
 
 ---
-
+For a source-by-source analysis of the 23 original evaluation answers, see [the question-by-question evaluation analysis](evaluation/QUESTION_BY_QUESTION_ANALYSIS.md).
